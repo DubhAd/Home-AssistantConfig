@@ -12,8 +12,7 @@ trigger:
     to: 'on'
     id: 'motion'
   - platform: state
-    entity_id: binary_sensor.second_bedroom_motion_occupancy
-    attribute: last_seen
+    entity_id: sensor.second_bedroom_motion_last_seen
     to: ~
     id: 'seen'
   # Ensuite door was opened/closed

@@ -56,7 +56,7 @@ condition:
                     state: 'on'
                   - condition: template
                     value_template: >-
-                      {{ as_datetime(state_attr('binary_sensor.second_bedroom_motion_occupancy','last_seen')) < states.binary_sensor.second_bedroom_door_contact.last_changed }}
+                      {{ as_datetime(states('sensor.second_bedroom_motion_last_seen')) < states.binary_sensor.second_bedroom_door_contact.last_changed }}
               # Door closed, no motion reported
               - condition: state
                 entity_id: binary_sensor.second_bedroom_motion_occupancy

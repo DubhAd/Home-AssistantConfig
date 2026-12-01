@@ -11,8 +11,7 @@ trigger:
     to: 'on'
     id: 'motion'
   - platform: state
-    entity_id: binary_sensor.guest_bedroom_motion_occupancy
-    attribute: last_seen
+    entity_id: sensor.guest_bedroom_motion_last_seen
     to: ~
     id: 'seen'
 condition:
