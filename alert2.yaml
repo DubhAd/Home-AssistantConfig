@@ -1,0 +1,4 @@
+tracked:
+  - domain: alert2
+    name: global_exception
+    notifier: null
