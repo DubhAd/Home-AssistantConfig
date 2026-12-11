@@ -7,3 +7,37 @@
     input:
       external_temp_sensor: sensor.spare_bedroom_environment_temperature
       aqara_trv_device: 06c5830a30a0058db6c294ccf8f6e0d0
+- id: '1797028934769'
+  alias: Wake person1 up
+  description: ''
+  triggers:
+  - trigger: time
+    at: input_datetime.wake_person1_at
+  conditions: []
+  actions:
+  - action: media_player.volume_set
+    metadata: {}
+    target:
+      entity_id: media_player.master_bedroom_speaker
+    data:
+      volume_level: 0.25
+  - action: media_player.play_media
+    metadata: {}
+    target:
+      entity_id: media_player.master_bedroom_speaker
+    data:
+      media:
+        media_content_id: library://track/7057
+        media_content_type: music
+        metadata:
+          title: '[unknown] - foghorn'
+          thumbnail:
+          media_class: track
+          children_media_class:
+          navigateIds:
+          - {}
+          - media_content_type: music_assistant
+            media_content_id: tracks
+          browse_entity_id: media_player.master_bedroom_speaker
+      announce: true
+  mode: single
