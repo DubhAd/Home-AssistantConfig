@@ -18,30 +18,22 @@
   - action: media_player.volume_set
     metadata: {}
     data:
-      volume_level: 0.15
+      volume_level: 0.5
     target:
-      entity_id: media_player.master_bedroom_speaker
+      entity_id: media_player.second_bedroom_speaker
   - repeat:
       count: 2
       sequence:
       - action: media_player.play_media
-        target:
-          entity_id: media_player.master_bedroom_speaker
         data:
           announce: true
           media:
             media_content_id: http://192.168.0.16:8123/local/sounds/foghorn.mp3
             media_content_type: music
             metadata: {}
-  - wait_for_trigger:
-    - trigger: media_player.paused_playing
-      target:
-        entity_id: media_player.master_bedroom_speaker
-      options:
-        behavior: each
-        for: 00:00:00
-    enabled: false
-  - wait_template: '{{ not is_state(''media_player.master_bedroom_speaker'',''playing'')
+        target:
+          entity_id: media_player.second_bedroom_speaker
+  - wait_template: '{{ not is_state(''media_player.second_bedroom_speaker'',''playing'')
       }}'
   - action: tts.speak
     metadata: {}
@@ -49,18 +41,13 @@
       entity_id: tts.piper
     data:
       cache: true
-      media_player_entity_id: media_player.master_bedroom_speaker
+      media_player_entity_id: media_player.second_bedroom_speaker
       message: Hello. Hello. It's time to wake up
-  - wait_for_trigger:
-    - trigger: media_player.paused_playing
-      target:
-        entity_id: media_player.master_bedroom_speaker
-      options:
-        behavior: each
-        for: 00:00:00
+  - wait_template: '{{ not is_state(''media_player.second_bedroom_speaker'',''playing'')
+      }}'
   - action: media_player.turn_off
     metadata: {}
-    target:
-      entity_id: media_player.master_bedroom_display_5
     data: {}
+    target:
+      entity_id: media_player.cast_second_bedroom_speaker
   mode: single
