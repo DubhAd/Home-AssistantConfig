@@ -18,7 +18,7 @@
   - action: media_player.volume_set
     metadata: {}
     data:
-      volume_level: 0.5
+      volume_level: 0.75
     target:
       entity_id: media_player.second_bedroom_speaker
   - repeat:
